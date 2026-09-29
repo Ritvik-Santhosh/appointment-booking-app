@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { auth } from "@/lib/firebaseConfig"; 
+import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 import { Sheet, SheetTitle, SheetDescription, SheetContent } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
