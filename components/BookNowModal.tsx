@@ -130,17 +130,6 @@ export default function BookNowModal({ businessId, selectedService, user }: Book
         });
       }
   
-      // ✅ Send SMS via Twilio
-      const smsResponse = await fetch("/api/sendSMS", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone: customer.phone,
-          message: `Your appointment for ${selectedDate} at ${selectedSlot} is confirmed.`,
-          carrierDomain: "pcs.rogers.com" // Change this based on the user's carrier
-        }),
-      });
-  
       // ✅ Send Email via ReSend
       const emailResponse = await fetch("/api/sendEmail", {
         method: "POST",
@@ -152,7 +141,6 @@ export default function BookNowModal({ businessId, selectedService, user }: Book
       });
   
       // ✅ Check API Responses
-      if (!smsResponse.ok) throw new Error("Failed to send SMS");
       if (!emailResponse.ok) throw new Error("Failed to send Email");
   
       toast.success("Appointment successfully booked!");

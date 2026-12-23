@@ -146,9 +146,9 @@ export default function BusinessPage() {
       </Accordion>
 
       {/* ✅ Shop Rules */}
-      <div className="bg-gray-100 rounded-lg p-4">
+      <div className="bg-muted rounded-lg p-4">
         <h2 className="text-lg font-bold mb-2">Shop Rules</h2>
-        <ul className="list-disc list-inside text-gray-700 space-y-1">
+        <ul className="list-disc list-inside text-muted-foreground space-y-1">
           {(business.rules || []).map((rule, index) => (
             <li key={index}>{rule}</li>
           ))}

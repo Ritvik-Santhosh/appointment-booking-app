@@ -1,4 +1,5 @@
 "use client";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -58,15 +59,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-background">
       {/* Sidebar for Desktop */}
-      <div className={`hidden md:flex flex-col h-screen bg-white fixed z-101 border-r transition-all duration-300 ${
+      <div className={`hidden md:flex flex-col h-screen bg-card fixed z-101 border-r transition-all duration-300 ${
           isCollapsed ? "w-16" : "w-64"
         } p-3`}
       >
         {/* Sidebar Toggle Button */}
         <button
-          className="mb-6 flex items-center space-x-4  p-2 rounded-lg hover:bg-gray-100 transition"
+          className="mb-6 flex items-center space-x-4  p-2 rounded-lg hover:bg-muted transition"
           onClick={() => setIsCollapsed(!isCollapsed)}
         >
           {isCollapsed ? <ChevronRight className="w-6 h-6 flex-shrink-0" /> : <ChevronLeft className="w-6 h-6 flex-shrink-0" />}
@@ -82,7 +83,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               key={name}
               href={href}
               className={`flex items-center space-x-4 p-2 rounded-lg transition-all ${
-                pathname === href ? "bg-gray-200" : "hover:bg-gray-100"
+                pathname === href ? "bg-muted" : "hover:bg-background"
               }`}
             >
               <Icon className="w-6 h-6 flex-shrink-0" />
@@ -112,16 +113,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 }`}
               >
                 <p className="text-sm text-left font-medium truncate w-40">{user.name}</p>
-                <p className="text-xs text-gray-500 truncate w-40">{user.email}</p>
+                <p className="text-xs text-muted-foreground truncate w-40">{user.email}</p>
               </div>
               </button>
             </DropdownMenuTrigger>
 
-            <DropdownMenuContent align="end" className="w-48 z-99999999 bg-white shadow-md rounded-lg p-2">
+            <DropdownMenuContent align="end" className="w-48 z-99999999 bg-card shadow-md rounded-lg p-2">
             <DropdownMenuItem
                 onClick={handleLogout}
                 disabled={loading} // Disable button when logging out
-                className="flex items-center space-x-2 text-red-600 cursor-pointer hover:bg-gray-100 p-2 rounded"
+                className="flex items-center space-x-2 text-red-600 cursor-pointer hover:bg-background p-2 rounded"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />}
                 <span>{loading ? "Logging out..." : "Logout"}</span>
@@ -141,7 +142,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 key={name}
                 href={href}
                 className={`flex items-center space-x-4 p-3 rounded-lg transition ${
-                  pathname === href ? "bg-gray-200" : "hover:bg-gray-100"
+                  pathname === href ? "bg-muted" : "hover:bg-background"
                 }`}
                 onClick={() => setIsMobileOpen(false)}
               >
@@ -164,16 +165,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
                     <div className="text-left">
                       <p className="text-sm font-medium truncate w-40">{user.name}</p>
-                      <p className="text-xs text-gray-500 truncate w-40">{user.email}</p>
+                      <p className="text-xs text-muted-foreground truncate w-40">{user.email}</p>
                     </div>
                   </button>
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end" className="w-48 z-99999999 bg-white shadow-md rounded-lg p-2">
+                <DropdownMenuContent align="end" className="w-48 z-99999999 bg-card shadow-md rounded-lg p-2">
                   <DropdownMenuItem
                     onClick={handleLogout}
                     disabled={loading} // Disable button when logging out
-                    className="flex items-center space-x-2 text-red-600 cursor-pointer hover:bg-gray-100 p-2 rounded"
+                    className="flex items-center space-x-2 text-red-600 cursor-pointer hover:bg-background p-2 rounded"
                   >
                     {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />}
                     <span>{loading ? "Logging out..." : "Logout"}</span>
@@ -191,15 +192,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
-        <header className={`bg-white z-99900 shadow px-2 py-2 md:py-4 md:ml-16 flex justify-start items-center fixed w-full
-           transition-all duration-300 ${isCollapsed ? "md:ml-16" : "md:ml-64"}`}>
-          <button className="md:hidden p-4" onClick={() => setIsMobileOpen(true)}>
-            <Menu className="w-6 h-6" />
-          </button>
-          <p className="text-md font-medium">
-            Dashboard → {pathname.replace("/dashboard", "").replace(/^\//, "").replace("-", " ") || "Home"}
-          </p>
-        </header>
+        <header className={`bg-card z-99900 shadow px-2 py-2 md:py-4 flex justify-start items-center fixed top-0 left-0 right-0
+   transition-all duration-300 ${isCollapsed ? "md:ml-16" : "md:ml-64"}`}>
+  <button className="md:hidden p-4" onClick={() => setIsMobileOpen(true)}>
+    <Menu className="w-6 h-6" />
+  </button>
+  <p className="text-md font-medium">
+    Dashboard → {pathname.replace("/dashboard", "").replace(/^\//, "").replace("-", " ") || "Home"}
+  </p>
+  <div className="ml-auto mr-4">
+    <ThemeToggle />
+  </div>
+</header>
         <main className={`mt-16 p-6 items-center md:px-10 md:py-8 w-full max-w-6xl mx-auto
          transition-all duration-300 ${isCollapsed ? "" : "md:pl-64"}`}>{children}</main>
       </div>
