@@ -55,8 +55,8 @@ A full-stack appointment booking platform built with Next.js and Firebase, consi
 - Business listings with images, services, and pricing
 - Interactive map with business location (Leaflet)
 - Appointment booking with date/time slot selection
-- Email confirmation on booking (Resend)
-- SMS confirmation (Twilio)
+- Email confirmation on booking (Nodemailer)
+- Light and dark theme toggle
 - Admin dashboards for managing businesses and appointments
 
 ## Setup
@@ -64,4 +64,4 @@ A full-stack appointment booking platform built with Next.js and Firebase, consi
 2. Run `pnpm install` (or `npm install`)
 3. Create a `.env.local` file with your Firebase config (see `.env.example` if provided)
 4. Run `pnpm dev`
-39750d84a72aaaeb8da0ac6ce8a54f3e510690d0
+
